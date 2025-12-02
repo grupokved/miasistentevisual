@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#000000"
+    android:padding="16dp">
+
+    <!-- TÍTULO (Opcional, pequeño) -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Pellizca para Zoom 🤏"
+        android:textColor="#555555"
+        android:textSize="12sp"
+        android:gravity="center"
+        android:layout_marginBottom="5dp"/>
+
+    <!-- ÁREA DE TEXTO (SCROLL) -->
+    <!-- El texto es AMARILLO (#FFFF00) por defecto (Alto Contraste) -->
+    <ScrollView
+        android:id="@+id/scrollTexto"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#000000"
+        android:padding="10dp">
+
+        <TextView
+            android:id="@+id/tvTextoLeido"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Cargando texto..."
+            android:textColor="#FFFF00"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:lineSpacingExtra="8dp"/>
+    </ScrollView>
+
+    <!-- BARRA DE CONTROLES DE AUDIO (MINIMALISTA) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginTop="15dp">
+
+        <!-- LENTO -->
+        <Button
+            android:id="@+id/btnLento"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:text="🐢"
+            android:textSize="22sp"
+            android:backgroundTint="#333333"
+            android:layout_marginEnd="10dp"/>
+
+        <!-- PLAY / PAUSA -->
+        <Button
+            android:id="@+id/btnPlayPausa"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:text="⏸"
+            android:textSize="30sp"
+            android:backgroundTint="#2196F3"
+            android:layout_marginEnd="10dp"/>
+
+        <!-- DETENER -->
+        <Button
+            android:id="@+id/btnStop"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:text="⏹"
+            android:textSize="22sp"
+            android:backgroundTint="#F44336"
+            android:layout_marginEnd="10dp"/>
+
+        <!-- RÁPIDO -->
+        <Button
+            android:id="@+id/btnRapido"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:text="🐰"
+            android:textSize="22sp"
+            android:backgroundTint="#333333"/>
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvVelocidad"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Velocidad: Normal"
+        android:textColor="#666666"
+        android:gravity="center"
+        android:layout_marginTop="5dp"/>
+
+</LinearLayout>

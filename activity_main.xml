@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <!-- ZONA CENTRAL SUPERIOR: AVATAR -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:layout_marginBottom="50dp">
+
+        <!-- Avatar Circular -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardAvatar"
+            android:layout_width="200dp"
+            android:layout_height="200dp"
+            app:cardCornerRadius="100dp"
+            app:cardElevation="0dp"
+            app:cardBackgroundColor="#000000">
+            <ImageView
+                android:id="@+id/imgAvatar"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@mipmap/ic_launcher"
+                android:scaleType="centerCrop"/>
+        </androidx.cardview.widget.CardView>
+
+        <!-- ZONA DINÁMICA DE ESTADO (Debajo del avatar) -->
+        <!-- Aquí cambiaremos entre Puntos (Escuchando) y Cuadrado (Hablando) -->
+        <LinearLayout
+            android:id="@+id/layoutEstado"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_marginTop="30dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="10dp">
+
+            <!-- ICONO DEL ESTADO -->
+            <ImageView
+                android:id="@+id/iconEstado"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@android:drawable/ic_btn_speak_now"
+                app:tint="#FFFFFF"/>
+
+            <!-- TEXTO DEL ESTADO -->
+            <TextView
+                android:id="@+id/tvInstruccion"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Escuchando..."
+                android:textColor="#AAAAAA"
+                android:textSize="14sp"
+                android:layout_marginTop="10dp"/>
+        </LinearLayout>
+
+        <!-- Subtítulos sutiles -->
+        <TextView
+            android:id="@+id/tvLiveText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textColor="#666666"
+            android:textSize="16sp"
+            android:gravity="center"
+            android:padding="20dp"
+            android:maxLines="2"
+            android:ellipsize="end"/>
+    </LinearLayout>
+
+    <!-- ZONA INFERIOR: CONTROLES TIPO LLAMADA -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:paddingBottom="50dp"
+        android:paddingStart="40dp"
+        android:paddingEnd="40dp">
+
+        <!-- IZQUIERDA: MUTE / MICROFONO -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center">
+
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/btnMute"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@android:drawable/stat_notify_call_mute"
+                app:backgroundTint="#333333"
+                app:tint="#FFFFFF"
+                app:fabCustomSize="60dp"
+                app:borderWidth="0dp"/>
+        </LinearLayout>
+
+        <!-- ESPACIO CENTRAL VACÍO (El control está arriba con el avatar) -->
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1"/>
+
+        <!-- DERECHA: COLGAR / CHAT -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center">
+
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/btnColgar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@android:drawable/ic_menu_close_clear_cancel"
+                app:backgroundTint="#FF4444"
+                app:tint="#FFFFFF"
+                app:fabCustomSize="60dp"
+                app:borderWidth="0dp"/>
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Botones ocultos lógicos (para mantener funcionalidad sin romper código) -->
+    <Button android:id="@+id/btnLupa" android:visibility="gone" android:layout_width="0dp" android:layout_height="0dp"/>
+    <Button android:id="@+id/btnBateria" android:visibility="gone" android:layout_width="0dp" android:layout_height="0dp"/>
+    <Button android:id="@+id/btnPegar" android:visibility="gone" android:layout_width="0dp" android:layout_height="0dp"/>
+    <Button android:id="@+id/btnHistorial" android:visibility="gone" android:layout_width="0dp" android:layout_height="0dp"/>
+    <Button android:id="@+id/btnGaleriaMenu" android:visibility="gone" android:layout_width="0dp" android:layout_height="0dp"/>
+
+</RelativeLayout>

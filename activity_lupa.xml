@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    tools:context=".LupaActivity">
+
+    <!-- CAPA 1: CÁMARA -->
+    <androidx.camera.view.PreviewView
+        android:id="@+id/viewFinder"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- CAPA 2: IMAGEN CONGELADA (Zoom Táctil) -->
+    <com.example.miasistentevisual.ZoomImageView
+        android:id="@+id/imgCongelada"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        android:background="#000000"/>
+
+    <!-- CAPA 3: PANEL DE GESTOS (INVISIBLE) -->
+    <View
+        android:id="@+id/viewGestos"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/layoutControles"/>
+
+    <!-- INDICADOR DE BRILLO -->
+    <TextView
+        android:id="@+id/txtBrillo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="☀ 0"
+        android:textColor="#FFEB3B"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        android:shadowColor="#000000"
+        android:shadowRadius="10"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="50dp"/>
+
+    <!-- BARRA DE ZOOM (Ahora tiene más espacio) -->
+    <SeekBar
+        android:id="@+id/seekBarZoom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginBottom="15dp"
+        android:max="100"
+        android:progress="0"
+        android:progressTint="#FFFFFF"
+        android:thumbTint="#FFFFFF"
+        app:layout_constraintBottom_toTopOf="@id/layoutControles"/>
+
+    <!-- CAPA 4: BARRA DE HERRAMIENTAS INFERIOR -->
+    <LinearLayout
+        android:id="@+id/layoutControles"
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        android:orientation="horizontal"
+        android:background="#99000000"
+        android:gravity="center_vertical"
+        android:weightSum="5"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <!-- 1. GALERÍA -->
+        <ImageButton
+            android:id="@+id/btnGaleria"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_gallery"
+            app:tint="#FFFFFF"/>
+
+        <!-- 2. FILTROS RGB -->
+        <ImageButton
+            android:id="@+id/btnFiltro"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_rgb"/>
+
+        <!-- 3. CÁMARA / LEER -->
+        <ImageButton
+            android:id="@+id/btnEscanear"
+            android:layout_width="0dp"
+            android:layout_height="80dp"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_shutter"/>
+
+        <!-- 4. MICROSCOPIO -->
+        <ImageButton
+            android:id="@+id/btnEnfoque"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_microscope"
+            app:tint="#FFFFFF"/>
+
+        <!-- 5. CONGELAR -->
+        <ImageButton
+            android:id="@+id/btnCongelar"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_freeze"/>
+
+    </LinearLayout>
+
+    <!-- BOTÓN ROTAR FLOTANTE -->
+    <Button
+        android:id="@+id/btnRotar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="🔄 Rotar"
+        android:backgroundTint="#9C27B0"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/layoutControles"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_margin="20dp"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
